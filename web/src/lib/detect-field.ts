@@ -10,7 +10,7 @@ export function detectField(
   lat: number,
   lon: number,
   accuracy: number,
-  fields: FeatureCollection<Polygon>, // Coleccion de polígonos
+  fields: FeatureCollection<Polygon>, // Colección de polígonos
 ): Detection {
   const candidates = fields.features
     .map((field) => ({

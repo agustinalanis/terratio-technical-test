@@ -9,6 +9,6 @@ export async function refreshFields(): Promise<void> {
     const fields: FeatureCollection<Polygon> = await response.json();
     await db.fields.put({ id: 'current', fields });
   } catch {
-    // Sin señal, respuesta inválida o error al guardar, fetch lanza error y quedan los lotes que había
+    // Sin señal (fetch), respuesta inválida (.json) o error al guardar (Dexie): quedan los lotes que había
   }
 }

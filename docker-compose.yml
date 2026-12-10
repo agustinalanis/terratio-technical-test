@@ -24,6 +24,7 @@ services:
     environment:
       DATABASE_URL: postgres://postgres:postgres@db:5432/terratio
       PORT: 4000
+      WEB_ORIGIN: http://localhost:3000
     ports:
       - '4000:4000'
     depends_on:

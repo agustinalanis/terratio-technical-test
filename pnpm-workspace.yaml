@@ -1,2 +1,6 @@
 packages:
   - api
+  - web
+
+ignoredBuiltDependencies:
+  - sharp

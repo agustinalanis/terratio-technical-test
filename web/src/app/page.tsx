@@ -1,14 +1,48 @@
 'use client';
 
 import { liveQuery } from 'dexie';
+import type { FeatureCollection, Polygon } from 'geojson';
+import dynamic from 'next/dynamic'; // Carga un componente más tarde
 import { useEffect, useState } from 'react';
 import { type CachedFields, db } from '../lib/db';
+import { detectField } from '../lib/detect-field';
 import { refreshFields } from '../lib/fields';
+import { translateFields } from '../lib/translate-fields';
+import { type Location, useGps } from '../lib/use-gps';
+import { FieldStatus } from './field-status';
+import { MoveFields } from './move-fields';
+import { SimulatedLocation } from './simulated-location';
+
+const FieldMap = dynamic(
+  () => import('./field-map').then((module) => module.FieldMap),
+  { ssr: false },
+);
 
 export default function Home() {
   // undefined: todavía leyendo Dexie; null: nunca se descargaron lotes
   const [cached, setCached] = useState<CachedFields | null>();
   const [storageError, setStorageError] = useState(false);
+
+  const [simulated, setSimulated] = useState<Location | null>(null);
+  const [movedFields, setMovedFields] =
+    useState<FeatureCollection<Polygon> | null>(null);
+
+  const gps = useGps();
+  const location = simulated ?? gps.location;
+  const error = simulated ? null : gps.error; // Oculta el error de GPS si estamos simulando la ubicación
+
+  const changeSimulated = (next: Location | null) => {
+    setSimulated(next);
+    setMovedFields(null);
+  };
+
+  const simulate = (data: FormData) => {
+    changeSimulated({
+      lat: Number(data.get('lat')),
+      lon: Number(data.get('lon')),
+      accuracy: Number(data.get('accuracy')),
+    });
+  };
 
   useEffect(() => {
     void refreshFields();
@@ -36,16 +70,35 @@ export default function Home() {
     );
   }
 
+  const fields = movedFields ?? cached.fields;
+
+  const moveFields = () => {
+    if (!gps.location) return;
+    setSimulated(null); // Trasladar apaga la simulación
+    setMovedFields(
+      translateFields(cached.fields, gps.location.lat, gps.location.lon),
+    );
+  };
+
+  const detection =
+    location &&
+    detectField(location.lat, location.lon, location.accuracy, fields);
+
   return (
     <main>
-      <p>{cached.fields.features.length} lotes guardados:</p>
-      <ul>
-        {cached.fields.features.map((field) => (
-          <li key={String(field.properties?.id)}>
-            {String(field.properties?.name)}
-          </li>
-        ))}
-      </ul>
+      <SimulatedLocation
+        simulated={simulated}
+        onChange={changeSimulated}
+        onSubmit={simulate}
+      />
+      <MoveFields
+        moved={movedFields !== null}
+        gpsReady={gps.location !== null}
+        onMove={moveFields}
+        onReset={() => setMovedFields(null)}
+      />
+      <FieldStatus detection={detection} location={location} error={error} />
+      <FieldMap fields={fields} location={location} />
     </main>
   );
 }

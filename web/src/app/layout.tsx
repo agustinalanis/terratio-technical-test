@@ -1,7 +1,7 @@
 import { SerwistProvider } from '@serwist/next/react';
 import type { Metadata, Viewport } from 'next';
+import { UpdatePrompt } from '../components/update-prompt';
 import { BRAND_COLOR } from './icon';
-import { UpdatePrompt } from './update-prompt';
 
 export const metadata: Metadata = {
   title: 'Terratio',

@@ -4,17 +4,17 @@ import { liveQuery } from 'dexie';
 import type { FeatureCollection, Polygon } from 'geojson';
 import dynamic from 'next/dynamic'; // Carga un componente más tarde
 import { useEffect, useState } from 'react';
+import { FieldStatus } from '../components/field-status';
+import { MoveFields } from '../components/move-fields';
+import { SimulatedLocation } from '../components/simulated-location';
 import { type CachedFields, db } from '../lib/db';
 import { detectField } from '../lib/detect-field';
 import { refreshFields } from '../lib/fields';
 import { translateFields } from '../lib/translate-fields';
 import { type Location, useGps } from '../lib/use-gps';
-import { FieldStatus } from './field-status';
-import { MoveFields } from './move-fields';
-import { SimulatedLocation } from './simulated-location';
 
 const FieldMap = dynamic(
-  () => import('./field-map').then((module) => module.FieldMap),
+  () => import('../components/field-map').then((module) => module.FieldMap),
   { ssr: false },
 );
 

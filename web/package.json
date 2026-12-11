@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build && serwist build serwist.config.mjs",
     "start": "next start",
-    "lint": "oxlint --type-aware src/",
+    "lint": "oxlint --type-aware --deny-warnings src/",
     "format": "prettier --write \"src/**/*.{ts,tsx}\" next.config.ts serwist.config.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",

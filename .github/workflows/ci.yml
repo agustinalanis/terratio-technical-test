@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Un push nuevo a la misma rama cancela la corrida anterior
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Base descartable, con las credenciales locales de docker-compose.yml
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/terratio
+    steps:
+      - uses: actions/checkout@v7
+      # La versión de pnpm sale de "packageManager" en package.json
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Solo lo que llega a producción, y solo vulnerabilidades altas o críticas
+      - run: pnpm audit --prod --audit-level high
+      - run: pnpm -r exec prettier --check src
+      - run: pnpm lint
+      - run: pnpm typecheck
+      # Los tests de la API usan una base real, con la tabla y los lotes cargados
+      - run: docker compose up --detach --wait db
+      - run: pnpm --filter api migrate up
+      - run: pnpm --filter api seed
+      - run: pnpm test
+      - run: pnpm -r build

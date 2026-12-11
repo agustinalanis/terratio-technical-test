@@ -2,6 +2,7 @@ import type { FeatureCollection, Polygon } from 'geojson';
 import { type SubmitEvent, useEffect, useState } from 'react';
 import type { Detection } from '../lib/detect-field';
 import { saveMonitoringRecord } from '../lib/monitoring-records';
+import { syncRecords } from '../lib/sync';
 import type { Location } from '../lib/use-gps';
 
 const PESTS = ['Chinche', 'Isoca', 'Trips', 'Arañuela', 'Pulgón'];
@@ -45,6 +46,7 @@ export function MonitoringForm({
     setStatus('saving');
     try {
       await saveMonitoringRecord(new FormData(form), location);
+      syncRecords().catch(() => undefined);
       form.reset();
       setPickedId(null); // Borra el lote
       setStatus('saved');

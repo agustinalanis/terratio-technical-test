@@ -9,6 +9,7 @@ import { MonitoringForm } from '../components/monitoring-form';
 import { MoveFields } from '../components/move-fields';
 import { RecordList } from '../components/record-list';
 import { SimulatedLocation } from '../components/simulated-location';
+import { SyncButton } from '../components/sync-button';
 import { type CachedFields, db } from '../lib/db';
 import { detectField } from '../lib/detect-field';
 import { refreshFields } from '../lib/fields';
@@ -107,6 +108,7 @@ export default function Home() {
         detection={detection}
         location={location}
       />
+      <SyncButton />
       <RecordList fields={fields} />
     </main>
   );

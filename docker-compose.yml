@@ -12,7 +12,8 @@ services:
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U postgres -d terratio']
+      # -h localhost: la primera vez, Postgres se inicia sin TCP, carga la base y se reinicia
+      test: ['CMD-SHELL', 'pg_isready -h localhost -U postgres -d terratio']
       interval: 2s
       timeout: 3s
       retries: 15

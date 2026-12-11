@@ -5,6 +5,7 @@ import type { FeatureCollection, Polygon } from 'geojson';
 import dynamic from 'next/dynamic'; // Carga un componente más tarde
 import { useEffect, useState } from 'react';
 import { FieldStatus } from '../components/field-status';
+import { MonitoringForm } from '../components/monitoring-form';
 import { MoveFields } from '../components/move-fields';
 import { SimulatedLocation } from '../components/simulated-location';
 import { type CachedFields, db } from '../lib/db';
@@ -46,6 +47,7 @@ export default function Home() {
 
   useEffect(() => {
     void refreshFields();
+    void navigator.storage?.persist(); // Pide al navegador que no se borren los datos si falta espacio
     const subscription = liveQuery(() => db.fields.get('current')).subscribe({
       next: (row) => setCached(row ?? null),
       error: () => setStorageError(true),
@@ -99,6 +101,11 @@ export default function Home() {
       />
       <FieldStatus detection={detection} location={location} error={error} />
       <FieldMap fields={fields} location={location} />
+      <MonitoringForm
+        fields={fields}
+        detection={detection}
+        location={location}
+      />
     </main>
   );
 }

@@ -19,6 +19,7 @@ import type { Location } from '../lib/use-gps';
 type Props = {
   fields: FeatureCollection<Polygon>;
   location: Location | null;
+  onSelect: (field: Feature<Polygon>) => void;
 };
 
 // Los mismos colores por cultivo que usa el PDF
@@ -41,7 +42,7 @@ function FitFields({
 }
 
 // Leaflet usa `window` al importarse: cargar con next/dynamic y `ssr: false`
-export function FieldMap({ fields, location }: Readonly<Props>) {
+export function FieldMap({ fields, location, onSelect }: Readonly<Props>) {
   if (fields.features.length === 0) return <p>No hay lotes para mostrar.</p>;
 
   return (
@@ -60,7 +61,12 @@ export function FieldMap({ fields, location }: Readonly<Props>) {
       />
       {fields.features.map((field) => (
         // <GeoJSON> ignora los cambios de `data`: la key lo redibuja si el lote cambia
-        <GeoJSON key={JSON.stringify(field)} data={field} style={fieldStyle}>
+        <GeoJSON
+          key={JSON.stringify(field)}
+          data={field}
+          style={fieldStyle}
+          eventHandlers={{ click: () => onSelect(field) }}
+        >
           <Tooltip permanent direction="center">
             {String(field.properties?.name)}
           </Tooltip>

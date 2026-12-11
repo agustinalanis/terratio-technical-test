@@ -1,9 +1,10 @@
 'use client';
 
 import { liveQuery } from 'dexie';
-import type { FeatureCollection, Polygon } from 'geojson';
+import type { Feature, FeatureCollection, Polygon } from 'geojson';
 import dynamic from 'next/dynamic'; // Carga un componente más tarde
 import { useEffect, useState } from 'react';
+import { FieldHistory } from '../components/field-history';
 import { FieldStatus } from '../components/field-status';
 import { MonitoringForm } from '../components/monitoring-form';
 import { MoveFields } from '../components/move-fields';
@@ -25,6 +26,9 @@ export default function Home() {
   // undefined: todavía leyendo Dexie; null: nunca se descargaron lotes
   const [cached, setCached] = useState<CachedFields | null>();
   const [storageError, setStorageError] = useState(false);
+  const [selectedField, setSelectedField] = useState<Feature<Polygon> | null>(
+    null,
+  );
 
   const [simulated, setSimulated] = useState<Location | null>(null);
   const [movedFields, setMovedFields] =
@@ -102,7 +106,11 @@ export default function Home() {
         onReset={() => setMovedFields(null)}
       />
       <FieldStatus detection={detection} location={location} error={error} />
-      <FieldMap fields={fields} location={location} />
+      <FieldMap
+        fields={fields}
+        location={location}
+        onSelect={setSelectedField}
+      />
       <MonitoringForm
         fields={fields}
         detection={detection}
@@ -110,6 +118,12 @@ export default function Home() {
       />
       <SyncButton />
       <RecordList fields={fields} />
+      {selectedField && (
+        <FieldHistory
+          field={selectedField}
+          onClose={() => setSelectedField(null)}
+        />
+      )}
     </main>
   );
 }

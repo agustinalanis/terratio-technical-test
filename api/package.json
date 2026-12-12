@@ -5,7 +5,7 @@
   "scripts": {
     "build": "nest build",
     "start": "node dist/main.js",
-    "start:dev": "nest start --watch --env-file .env",
+    "dev": "nest start --watch --env-file .env",
     "migrate": "node --env-file-if-exists=.env node_modules/node-pg-migrate/bin/node-pg-migrate.js",
     "migrate:create": "node-pg-migrate create --migration-file-language sql",
     "seed": "nest build && node --env-file-if-exists=.env dist/db/seed.js",

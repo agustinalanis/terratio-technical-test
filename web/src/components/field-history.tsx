@@ -26,7 +26,7 @@ export function FieldHistory({ field, onClose }: Readonly<Props>) {
 
   useEffect(() => {
     dialogRef.current?.showModal();
-    load(); // Pide el historial
+    load();
   }, [load]);
 
   return (

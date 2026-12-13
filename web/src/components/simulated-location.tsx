@@ -30,9 +30,6 @@ type Props = {
   onSubmit: (data: FormData) => void;
 };
 
-const gridStyle = { display: 'grid', gap: 8, marginTop: 12 };
-const controlStyle = { minHeight: 44, fontSize: 16 };
-
 export function SimulatedLocation({
   simulated,
   onChange,
@@ -41,18 +38,11 @@ export function SimulatedLocation({
   return (
     <>
       {simulated && (
-        <div
-          style={{
-            ...gridStyle,
-            padding: 12,
-            background: '#fde68a',
-            color: '#451a03',
-          }}
-        >
+        <div className="banner">
           <strong>Ubicación simulada activa: no se usa el GPS</strong>
           <button
             type="button"
-            style={controlStyle}
+            className="button"
             onClick={() => onChange(null)}
           >
             Volver al GPS
@@ -60,22 +50,22 @@ export function SimulatedLocation({
         </div>
       )}
       {/* La key cierra el panel y rearma el formulario con la ubicación elegida */}
-      <details key={JSON.stringify(simulated)} style={{ marginTop: 12 }}>
-        <summary style={{ padding: '12px 0' }}>Simular ubicación</summary>
-        <div style={gridStyle}>
+      <details key={JSON.stringify(simulated)}>
+        <summary>Simular ubicación</summary>
+        <div className="tools">
           {TEST_POINTS.map(({ name, ...location }) => (
             <button
               key={name}
               type="button"
-              style={controlStyle}
+              className="button"
               onClick={() => onChange(location)}
             >
               {name}
             </button>
           ))}
         </div>
-        <form action={onSubmit} style={gridStyle}>
-          <label style={{ display: 'grid' }}>
+        <form action={onSubmit} className="form" style={{ marginTop: 12 }}>
+          <label className="label">
             <span>Latitud</span>
             <input
               name="lat"
@@ -85,10 +75,10 @@ export function SimulatedLocation({
               max={90}
               required
               defaultValue={simulated?.lat}
-              style={controlStyle}
+              className="control"
             />
           </label>
-          <label style={{ display: 'grid' }}>
+          <label className="label">
             <span>Longitud</span>
             <input
               name="lon"
@@ -98,10 +88,10 @@ export function SimulatedLocation({
               max={180}
               required
               defaultValue={simulated?.lon}
-              style={controlStyle}
+              className="control"
             />
           </label>
-          <label style={{ display: 'grid' }}>
+          <label className="label">
             <span>Precisión (metros)</span>
             <input
               name="accuracy"
@@ -110,10 +100,10 @@ export function SimulatedLocation({
               min={1}
               required
               defaultValue={simulated?.accuracy}
-              style={controlStyle}
+              className="control"
             />
           </label>
-          <button type="submit" style={controlStyle}>
+          <button type="submit" className="button">
             Usar esta ubicación
           </button>
         </form>

@@ -1,6 +1,7 @@
 import { SerwistProvider } from '@serwist/next/react';
 import type { Metadata, Viewport } from 'next';
 import { UpdatePrompt } from '../components/update-prompt';
+import './globals.css';
 import { BRAND_COLOR } from './icon';
 
 export const metadata: Metadata = {

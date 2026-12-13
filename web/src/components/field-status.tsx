@@ -20,14 +20,18 @@ function headline(detection: Detection) {
 
 export function FieldStatus({ detection, location, error }: Readonly<Props>) {
   return (
-    <div style={{ padding: '12px 0' }}>
-      <output style={{ display: 'block', fontSize: 20, fontWeight: 700 }}>
+    <div className="card" style={{ gap: 4 }}>
+      <output className="status-title">
         {detection && headline(detection)}
         {!detection && !error && 'Buscando ubicación…'}
       </output>
-      {location && <div>Precisión: {Math.round(location.accuracy)} m</div>}
+      {location && (
+        <div className="muted">
+          Precisión: {Math.round(location.accuracy)} m
+        </div>
+      )}
       {error && (
-        <div role="alert" style={{ color: '#b91c1c' }}>
+        <div role="alert" className="alert">
           {error}
         </div>
       )}

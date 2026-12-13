@@ -5,8 +5,6 @@ type Props = {
   onReset: () => void;
 };
 
-const buttonStyle = { minHeight: 44, fontSize: 16, width: '100%' };
-
 export function MoveFields({
   moved,
   gpsReady,
@@ -15,18 +13,9 @@ export function MoveFields({
 }: Readonly<Props>) {
   if (moved) {
     return (
-      <div
-        style={{
-          display: 'grid',
-          gap: 8,
-          marginTop: 12,
-          padding: 12,
-          background: '#fde68a',
-          color: '#451a03',
-        }}
-      >
+      <div className="banner">
         <strong>Lotes trasladados a tu ubicación</strong>
-        <button type="button" style={buttonStyle} onClick={onReset}>
+        <button type="button" className="button" onClick={onReset}>
           Volver a los lotes originales
         </button>
       </div>
@@ -36,7 +25,7 @@ export function MoveFields({
   return (
     <button
       type="button"
-      style={{ ...buttonStyle, marginTop: 12 }}
+      className="button"
       onClick={onMove}
       disabled={!gpsReady}
     >

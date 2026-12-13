@@ -35,7 +35,7 @@ export function SyncButton() {
       type="button"
       onClick={() => void syncNow()}
       disabled={syncing}
-      style={{ minHeight: 44, fontSize: 16, width: '100%' }}
+      className="button"
     >
       {syncing ? 'Sincronizando…' : 'Sincronizar'}
     </button>

@@ -43,13 +43,15 @@ function FitFields({
 
 // Leaflet usa `window` al importarse: cargar con next/dynamic y `ssr: false`
 export function FieldMap({ fields, location, onSelect }: Readonly<Props>) {
-  if (fields.features.length === 0) return <p>No hay lotes para mostrar.</p>;
+  if (fields.features.length === 0) {
+    return <p className="card muted">No hay lotes para mostrar.</p>;
+  }
 
   return (
     <MapContainer
       bounds={geoJSON(fields).getBounds()}
       // isolation: los z-index de Leaflet no tapan el aviso "Actualizar"
-      style={{ height: '60dvh', isolation: 'isolate' }}
+      className="map"
     >
       <FitFields fields={fields} />
       <TileLayer

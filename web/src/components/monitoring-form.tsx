@@ -13,9 +13,6 @@ type Props = {
   location: Location | null;
 };
 
-const labelStyle = { display: 'grid' };
-const controlStyle = { minHeight: 44, fontSize: 16 };
-
 export function MonitoringForm({
   fields,
   detection,
@@ -56,18 +53,16 @@ export function MonitoringForm({
   };
 
   return (
-    <form
-      onSubmit={(event) => void save(event)}
-      style={{ display: 'grid', gap: 12, padding: '12px 0' }}
-    >
-      <label style={labelStyle}>
+    <form onSubmit={(event) => void save(event)} className="card form">
+      <h2>Nueva carga</h2>
+      <label className="label">
         <span>Lote</span>
         <select
           name="fieldId"
           required
           value={pickedId ?? detectedId}
           onChange={(event) => setPickedId(event.target.value)}
-          style={controlStyle}
+          className="control"
         >
           <option value="" disabled>
             Elegí un lote
@@ -79,9 +74,9 @@ export function MonitoringForm({
           ))}
         </select>
       </label>
-      <label style={labelStyle}>
+      <label className="label">
         <span>Plaga</span>
-        <select name="pest" required defaultValue="" style={controlStyle}>
+        <select name="pest" required defaultValue="" className="control">
           <option value="" disabled>
             Elegí una plaga
           </option>
@@ -90,7 +85,7 @@ export function MonitoringForm({
           ))}
         </select>
       </label>
-      <label style={labelStyle}>
+      <label className="label">
         <span>Conteo (0 a 50)</span>
         <input
           name="count"
@@ -99,31 +94,35 @@ export function MonitoringForm({
           min={0}
           max={50}
           required
-          style={controlStyle}
+          className="control"
         />
       </label>
-      <label style={labelStyle}>
+      <label className="label">
         <span>Observación (opcional)</span>
-        <textarea name="observation" rows={3} style={controlStyle} />
+        <textarea name="observation" rows={3} className="control" />
       </label>
-      <label style={labelStyle}>
+      <label className="label">
         <span>Foto (opcional)</span>
         <input
           name="photo"
           type="file"
           accept="image/*"
           capture="environment"
-          style={controlStyle}
+          className="control"
         />
       </label>
-      <button type="submit" disabled={status === 'saving'} style={controlStyle}>
+      <button
+        type="submit"
+        disabled={status === 'saving'}
+        className="button button-primary"
+      >
         {status === 'saving' ? 'Guardando…' : 'Guardar'}
       </button>
       {status === 'saved' && (
-        <output>Monitoreo guardado en el teléfono.</output>
+        <output className="success">Monitoreo guardado en el teléfono.</output>
       )}
       {status === 'error' && (
-        <div role="alert" style={{ color: '#b91c1c' }}>
+        <div role="alert" className="alert">
           No se pudo guardar. Probá de nuevo o sin la foto.
         </div>
       )}

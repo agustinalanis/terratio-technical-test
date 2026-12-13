@@ -1,0 +1,381 @@
+/* Paleta sobria, pensada para leerse a pleno sol */
+:root {
+  color-scheme: light;
+  --background: #f4f3ee;
+  --surface: #ffffff;
+  --line: #e2ded3;
+  --text: #1c1917;
+  --muted: #57534e;
+  --brand: #234036; /* Igual a BRAND_COLOR de icon.tsx */
+  --brand-hover: #2e5347;
+  --pending: #713f12;
+  --pending-soft: #fbf0cf;
+  --synced: #14532d;
+  --synced-soft: #dcfce7;
+  --danger: #9f1239;
+  --danger-soft: #fbe4e8;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.4;
+  accent-color: var(--brand);
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Estructura */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* Por encima de los controles de Leaflet */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.app-header h1 {
+  font-size: 20px;
+  color: var(--brand);
+}
+
+.layout {
+  display: grid;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+    padding: 24px;
+  }
+
+  /* Alinea el header con el contenido centrado */
+  .app-header {
+    padding-inline: max(24px, calc((100% - 1200px) / 2 + 24px));
+  }
+}
+
+.card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.card h2 {
+  font-size: 18px;
+}
+
+.message {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.alert {
+  color: var(--danger);
+}
+
+.success {
+  color: var(--synced);
+  font-weight: 500;
+}
+
+/* Controles: 44 px de alto para el dedo; 16 px evita el zoom de iOS al enfocar */
+.button {
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.button-primary {
+  color: #ffffff;
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+/* Solo con mouse: en pantallas táctiles el hover queda pegado después del toque */
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    border-color: var(--muted);
+  }
+
+  .button-primary:hover:not(:disabled) {
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
+  }
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.control {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.control:focus {
+  border-color: var(--brand);
+}
+
+textarea.control {
+  resize: vertical;
+}
+
+/* Safari ignora el alto de un select nativo: sin apariencia propia queda de ~20 px */
+select.control {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2357534e' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.tools {
+  display: grid;
+  gap: 8px;
+}
+
+.tools summary {
+  padding: 12px 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Avisos de un modo de prueba activo */
+.banner {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  color: var(--pending);
+  background: var(--pending-soft);
+  border-radius: 8px;
+}
+
+/* Estado del lote */
+.status-title {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Mapa */
+.map {
+  height: 50dvh;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  isolation: isolate; /* Los z-index de Leaflet no tapan el header ni el aviso "Actualizar" */
+}
+
+@media (min-width: 900px) {
+  .map {
+    height: 65dvh;
+  }
+}
+
+.leaflet-container {
+  font: inherit;
+}
+
+/* Zoom de 44 px para el dedo; .map sube la especificidad porque leaflet.css carga después */
+.map.leaflet-touch .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+}
+
+.leaflet-tooltip {
+  font-weight: 600;
+}
+
+/* Listas de cargas */
+.records {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record {
+  display: grid;
+  gap: 2px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.record-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.badge-pending {
+  color: var(--pending);
+  background: var(--pending-soft);
+}
+
+.badge-synced {
+  color: var(--synced);
+  background: var(--synced-soft);
+}
+
+.badge-error {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* Historial: hoja inferior en el teléfono, ventana centrada en la compu */
+.sheet {
+  width: 100%;
+  max-width: 100%;
+  max-height: 85dvh;
+  margin: auto 0 0;
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: none;
+  border-radius: 16px 16px 0 0;
+}
+
+.sheet::backdrop {
+  background: rgb(28 25 23 / 0.45);
+}
+
+@media (min-width: 600px) {
+  .sheet {
+    width: min(480px, calc(100% - 32px));
+    max-height: 80dvh;
+    margin: auto;
+    border-radius: 16px;
+  }
+}
+
+.sheet-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.sheet-header h2 {
+  font-size: 18px;
+}
+
+.sheet-body {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+/* Aviso de versión nueva */
+.toast {
+  position: fixed;
+  z-index: 1100;
+  inset-inline: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 12px 12px 12px 16px;
+  color: #ffffff;
+  background: var(--text);
+  border-radius: var(--radius);
+}

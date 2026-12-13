@@ -37,27 +37,13 @@ export function UpdatePrompt() {
   };
 
   return (
-    <output
-      style={{
-        position: 'fixed',
-        insetInline: 16,
-        bottom: 16,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 16,
-        padding: 12,
-        borderRadius: 12,
-        background: '#1f2937',
-        color: '#ffffff',
-      }}
-    >
+    <output className="toast">
       <span>Hay una versión nueva.</span>
       <button
         type="button"
         onClick={applyUpdate}
         disabled={applying}
-        style={{ minHeight: 40, padding: '0 16px' }}
+        className="button"
       >
         Actualizar
       </button>

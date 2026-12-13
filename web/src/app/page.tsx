@@ -63,16 +63,16 @@ export default function Home() {
 
   if (storageError) {
     return (
-      <main>
+      <main className="message">
         No se pudo leer el almacenamiento del teléfono. Revisá que no estés en
         navegación privada.
       </main>
     );
   }
-  if (cached === undefined) return <main>Cargando…</main>;
+  if (cached === undefined) return <main className="message">Cargando…</main>;
   if (cached === null) {
     return (
-      <main>
+      <main className="message">
         No hay lotes guardados. Abrí la app con señal una vez para descargarlos.
       </main>
     );
@@ -93,37 +93,53 @@ export default function Home() {
     detectField(location.lat, location.lon, location.accuracy, fields);
 
   return (
-    <main>
-      <SimulatedLocation
-        simulated={simulated}
-        onChange={changeSimulated}
-        onSubmit={simulate}
-      />
-      <MoveFields
-        moved={movedFields !== null}
-        gpsReady={gps.location !== null}
-        onMove={moveFields}
-        onReset={() => setMovedFields(null)}
-      />
-      <FieldStatus detection={detection} location={location} error={error} />
-      <FieldMap
-        fields={fields}
-        location={location}
-        onSelect={setSelectedField}
-      />
-      <MonitoringForm
-        fields={fields}
-        detection={detection}
-        location={location}
-      />
-      <SyncButton />
-      <RecordList fields={fields} />
-      {selectedField && (
-        <FieldHistory
-          field={selectedField}
-          onClose={() => setSelectedField(null)}
-        />
-      )}
-    </main>
+    <>
+      <header className="app-header">
+        <h1>Terratio</h1>
+        <SyncButton />
+      </header>
+      <main className="layout">
+        <div className="stack">
+          <FieldStatus
+            detection={detection}
+            location={location}
+            error={error}
+          />
+          <FieldMap
+            fields={fields}
+            location={location}
+            onSelect={setSelectedField}
+          />
+          <section className="card tools">
+            <h2>Pruebas</h2>
+            <SimulatedLocation
+              simulated={simulated}
+              onChange={changeSimulated}
+              onSubmit={simulate}
+            />
+            <MoveFields
+              moved={movedFields !== null}
+              gpsReady={gps.location !== null}
+              onMove={moveFields}
+              onReset={() => setMovedFields(null)}
+            />
+          </section>
+        </div>
+        <div className="stack">
+          <MonitoringForm
+            fields={fields}
+            detection={detection}
+            location={location}
+          />
+          <RecordList fields={fields} />
+        </div>
+        {selectedField && (
+          <FieldHistory
+            field={selectedField}
+            onClose={() => setSelectedField(null)}
+          />
+        )}
+      </main>
+    </>
   );
 }

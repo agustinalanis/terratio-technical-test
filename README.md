@@ -30,7 +30,7 @@ Queda en http://localhost:3000.
 
 ### Probar sin estar en el campo
 
-La app trae dos herramientas, arriba del mapa:
+La app trae dos herramientas, debajo del mapa:
 
 - **Simular ubicación:** se elige uno de los 5 puntos de prueba del PDF o se cargan latitud, longitud y precisión a
   mano. Con **Volver al GPS** se apaga.

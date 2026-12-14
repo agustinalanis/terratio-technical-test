@@ -10,7 +10,7 @@ describe('POST /monitoring-records', () => {
   let url: string;
   const createIds: string[] = [];
 
-  // Levanta la API en el port 0
+  // Levanta la API en el puerto 0
   beforeAll(async () => {
     app = await NestFactory.create(AppModule, { logger: false });
     await app.listen(0);
@@ -59,7 +59,7 @@ describe('POST /monitoring-records', () => {
     expect(await countRows(id)).toBe(1);
   });
 
-  // Envios simultaneos
+  // Envíos simultáneos
   test(`two simultaneous uploads are stored once`, async () => {
     const { id, post } = newRecord();
 

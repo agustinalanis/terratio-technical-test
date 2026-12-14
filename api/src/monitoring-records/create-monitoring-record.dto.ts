@@ -14,7 +14,7 @@ import {
 
 export const PESTS = ['Chinche', 'Isoca', 'Trips', 'Arañuela', 'Pulgón'];
 
-// Convierte multipart a texto vacio para que undefined no sea 0
+// Multipart manda texto: un campo vacío queda undefined en vez de 0
 const toNumber = ({ value }: TransformFnParams) =>
   value === undefined || value === '' ? undefined : Number(value);
 

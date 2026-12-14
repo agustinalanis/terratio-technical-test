@@ -6,7 +6,7 @@ import {
 import { DatabaseError, Pool } from 'pg';
 import { CreateMonitoringRecordDto } from './create-monitoring-record.dto.js';
 
-const FOREIGN_KEY_VIOLATION = '23503'; // Si fields_id no existiera
+const FOREIGN_KEY_VIOLATION = '23503'; // Si field_id no existiera
 
 export type Photo = { buffer: Buffer; mimetype: string };
 

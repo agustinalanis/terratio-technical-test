@@ -45,7 +45,7 @@ export function MonitoringForm({
       await saveMonitoringRecord(new FormData(form), location);
       syncRecords().catch(() => undefined);
       form.reset();
-      setPickedId(null); // Borra el lote
+      setPickedId(null); // Vuelve al lote detectado por el GPS
       setStatus('saved');
     } catch {
       setStatus('error'); // No se limpia el form; el usuario puede reintentar
@@ -119,7 +119,7 @@ export function MonitoringForm({
         {status === 'saving' ? 'Guardando…' : 'Guardar'}
       </button>
       {status === 'saved' && (
-        <output className="success">Monitoreo guardado en el teléfono.</output>
+        <output className="success">Carga guardada en el teléfono.</output>
       )}
       {status === 'error' && (
         <div role="alert" className="alert">

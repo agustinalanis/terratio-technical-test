@@ -16,7 +16,7 @@ CREATE TABLE monitoring_records (
     observation text,
     photo bytea,
     photo_type text,
-    lat double precision CHECK (lat BETWEEN -90 AND 90), -- 15 dígitos
+    lat double precision CHECK (lat BETWEEN -90 AND 90),
     lon double precision CHECK (lon BETWEEN -180 AND 180),
     accuracy double precision CHECK (accuracy >= 0),
     recorded_at timestamptz NOT NULL,

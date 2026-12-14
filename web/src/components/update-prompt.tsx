@@ -29,9 +29,7 @@ export function UpdatePrompt() {
   if (!serwist || !updateReady) return null;
 
   const applyUpdate = () => {
-    // Un solo click: cada uno sumaría otro listener y recargaría de nuevo
     setApplying(true);
-    // Se escucha recién después del click: `controlling` también se dispara en la primera instalación
     serwist.addEventListener('controlling', () => globalThis.location.reload());
     serwist.messageSkipWaiting();
   };

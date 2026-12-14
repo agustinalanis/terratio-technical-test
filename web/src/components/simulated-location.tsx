@@ -49,7 +49,6 @@ export function SimulatedLocation({
           </button>
         </div>
       )}
-      {/* La key cierra el panel y rearma el formulario con la ubicación elegida */}
       <details key={JSON.stringify(simulated)}>
         <summary>Simular ubicación</summary>
         <div className="tools">

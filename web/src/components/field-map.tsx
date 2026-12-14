@@ -41,28 +41,21 @@ function FitFields({
   return null;
 }
 
-// Leaflet usa `window` al importarse: cargar con next/dynamic y `ssr: false`
 export function FieldMap({ fields, location, onSelect }: Readonly<Props>) {
   if (fields.features.length === 0) {
     return <p className="card muted">No hay lotes para mostrar.</p>;
   }
 
   return (
-    <MapContainer
-      bounds={geoJSON(fields).getBounds()}
-      // isolation: los z-index de Leaflet no tapan el aviso "Actualizar"
-      className="map"
-    >
+    <MapContainer bounds={geoJSON(fields).getBounds()} className="map">
       <FitFields fields={fields} />
       <TileLayer
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         maxZoom={19}
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        // Sin esto el tile llega con status 0 y el service worker no lo guarda
         crossOrigin="anonymous"
       />
       {fields.features.map((field) => (
-        // <GeoJSON> ignora los cambios de `data`: la key lo redibuja si el lote cambia
         <GeoJSON
           key={JSON.stringify(field)}
           data={field}
@@ -74,10 +67,8 @@ export function FieldMap({ fields, location, onSelect }: Readonly<Props>) {
           </Tooltip>
         </GeoJSON>
       ))}
-      {/* z-index mayor al de los nombres de los lotes (650), para que no tapen el punto */}
       {location && (
         <Pane name="location" style={{ zIndex: 660 }}>
-          {/* Radio en metros: la precisión del GPS */}
           <Circle
             center={[location.lat, location.lon]}
             radius={location.accuracy}

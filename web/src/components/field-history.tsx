@@ -34,7 +34,6 @@ export function FieldHistory({ field, onClose }: Readonly<Props>) {
       aria-labelledby="field-history-title"
       className="sheet"
     >
-      {/* sticky: "Cerrar" queda a mano aunque la lista sea larga */}
       <header className="sheet-header">
         <h2 id="field-history-title">
           Historial de {String(field.properties?.name)}

@@ -18,4 +18,4 @@ EXPOSE 4000
 # No corre como root
 USER node
 # Las migraciones y el seed de lotes corren en cada arranque; los dos se pueden repetir sin problema.
-CMD ["sh", "-c", "node node_modules/node-pg-migrate/bin/node-pg-migrate.js up && node dist/db/seed.js && node dist/main.js"]
+CMD ["sh", "-c", "node node_modules/node-pg-migrate/bin/node-pg-migrate.js up && node dist/db/seed.js && exec node dist/main.js"]

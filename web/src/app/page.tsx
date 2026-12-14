@@ -104,6 +104,7 @@ export default function Home() {
             detection={detection}
             location={location}
             error={error}
+            simulated={simulated !== null}
           />
           <FieldMap
             fields={fields}

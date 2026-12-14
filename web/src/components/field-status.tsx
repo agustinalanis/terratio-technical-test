@@ -6,6 +6,7 @@ type Props = {
   detection: Detection | null;
   location: Location | null;
   error: string | null;
+  simulated: boolean;
 };
 
 const nameOf = (field: Feature<Polygon>) => String(field.properties?.name);
@@ -18,7 +19,12 @@ function headline(detection: Detection) {
   return `Lote sin confirmar. Puede ser: ${detection.candidates.map(nameOf).join(' o ')}`;
 }
 
-export function FieldStatus({ detection, location, error }: Readonly<Props>) {
+export function FieldStatus({
+  detection,
+  location,
+  error,
+  simulated,
+}: Readonly<Props>) {
   return (
     <div className="card" style={{ gap: 4 }}>
       <output className="status-title">
@@ -28,6 +34,7 @@ export function FieldStatus({ detection, location, error }: Readonly<Props>) {
       {location && (
         <div className="muted">
           Precisión: {Math.round(location.accuracy)} m
+          {simulated && ' (ubicación simulada)'}
         </div>
       )}
       {error && (

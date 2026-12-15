@@ -10,7 +10,7 @@ const fields: FeatureCollection<Polygon> = JSON.parse(
     'utf8',
   ),
 );
-const original = structuredClone(fields); 
+const original = structuredClone(fields);
 
 const BUENOS_AIRES = { lat: -34.6037, lon: -58.3816 };
 const USHUAIA = { lat: -54.8019, lon: -68.303 };
